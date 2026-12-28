@@ -39,10 +39,6 @@ function render(now){
   const dusk=span(p,.08,.46),night=span(p,.44,.84);
   st.setProperty('--dusk',dusk.toFixed(4));          /* day -> sunset */
   st.setProperty('--night',night.toFixed(4));        /* sunset -> full night, Strip blazing */
-  /* skip drawing pictures that are fully hidden: fewer full-screen layers for the graphics chip each frame */
-  setFlag(scene,'no-base',dusk>.999||night>.999);
-  setFlag(scene,'no-dusk',dusk<.001||night>.999);
-  setFlag(scene,'no-night',night<.001);
   st.setProperty('--ink-t',span(p,.3,.4).toFixed(4));
   st.setProperty('--hl-out',span(p,.7,.88).toFixed(4));
   const c=span(p,.64,.9);
@@ -52,8 +48,6 @@ function render(now){
   /* closing scene: golden hour to bright day */
   const cc=ease(clamp((sy-ctop+innerHeight*.35)/(crun+innerHeight*.35)));
   csticky.style.setProperty('--c',cc.toFixed(4));
-  setFlag(csticky,'no-top',cc<.001);
-  setFlag(csticky,'no-under',cc>.999);
 }
 /* Scene 2: q (0 to 1) is how far through the concourse we are; each panel owns an equal slice of it.
    A panel is fully visible in the middle of its slice, slides in from the right and out to the left. */

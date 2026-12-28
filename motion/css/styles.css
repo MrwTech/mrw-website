@@ -34,11 +34,11 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 /* ---------- Scene 1 ---------- */
 .stage{height:300vh;position:relative}
 .sticky{position:sticky;top:calc(var(--nav) + env(safe-area-inset-top,0px));height:calc(100vh - var(--nav));height:calc(100svh - var(--nav));overflow:hidden;background:#1b1426}
-.scene{position:absolute;inset:0;contain:layout paint;--p:0;--dusk:0;--night:0;--ink-t:0;--copy:0;isolation:isolate}
+.scene{position:absolute;inset:0;--p:0;--dusk:0;--night:0;--ink-t:0;--copy:0;isolation:isolate}
 .layer{position:absolute;inset:0;transform-origin:50% 100%;will-change:transform;backface-visibility:hidden}
 .layer img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%;user-select:none;-webkit-user-drag:none}
-.layer img.d{opacity:var(--dusk);will-change:opacity}
-.layer img.n{opacity:var(--night);will-change:opacity}
+.layer img.d{opacity:var(--dusk)}
+.layer img.n{opacity:var(--night)}
 /* depth: nearer layers grow faster around the bottom edge, so they rush toward you and slide over the headline */
 .sky{z-index:0;transform:scale(calc(1 + var(--p)*.05))}
 .skydusk{z-index:1;opacity:var(--dusk);transform:scale(calc(1 + var(--p)*.05))}
@@ -61,7 +61,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .headline h1 span:nth-child(2){animation-delay:.12s}
 @keyframes rise{from{transform:translateY(36%);opacity:0}}
 
-.scrim{position:absolute;z-index:8;will-change:opacity;left:0;right:0;bottom:0;height:62%;pointer-events:none;opacity:var(--copy);
+.scrim{position:absolute;z-index:8;left:0;right:0;bottom:0;height:62%;pointer-events:none;opacity:var(--copy);
   background:linear-gradient(0deg,rgba(8,6,16,.82) 0%,rgba(8,6,16,.55) 45%,rgba(8,6,16,0) 100%)}
 .copy{position:absolute;z-index:9;left:0;right:0;bottom:clamp(28px,8vh,84px);padding-inline:max(5vw,16px);text-align:center;color:#F0EAD6;
   opacity:var(--copy);transform:translate3d(0,calc((1 - var(--copy))*28px),0);pointer-events:none}
@@ -164,7 +164,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .csticky{position:sticky;top:calc(var(--nav) + env(safe-area-inset-top,0px));height:calc(100vh - var(--nav));height:calc(100svh - var(--nav));overflow:hidden;--c:0;isolation:isolate;background:#2a1d3a}
 .clayer{position:absolute;inset:0;transform-origin:50% 100%;will-change:transform;backface-visibility:hidden}
 .clayer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}
-.clayer img.top{opacity:var(--c);will-change:opacity}
+.clayer img.top{opacity:var(--c)}
 .c-sky{z-index:0}
 .c-mountains{z-index:2;transform:translate3d(0,calc((1 - var(--c))*3%),0) scale(calc(1 + var(--c)*.05))}
 .c-city{z-index:3;transform:translate3d(0,calc((1 - var(--c))*5%),0) scale(calc(1 + var(--c)*.10))}
@@ -213,10 +213,3 @@ footer img{height:22px;width:auto}
 .brand .logo[src$="gab.png"]{height:clamp(70px,9vw,110px);filter:brightness(1.7) saturate(.8) drop-shadow(0 0 1px #fff) drop-shadow(0 0 16px rgba(255,255,255,.3))}
 .brand .logo[src$="mrsfields.png"]{height:clamp(64px,8vw,100px)}
 .brand .logo[src$="tcby.png"]{height:clamp(52px,6.5vw,80px)}
-
-/* hidden pictures are not drawn (set by main.js as the scene changes) */
-.scene.no-base .sky,.scene.no-base :is(.mountains,.city,.airport) img:not(.d):not(.n){visibility:hidden}
-.scene.no-dusk .skydusk,.scene.no-dusk .layer img.d{visibility:hidden}
-.scene.no-night .skynight,.scene.no-night .layer img.n{visibility:hidden}
-.no-top .clayer img.top{visibility:hidden}
-.no-under .clayer img:not(.top){visibility:hidden}
