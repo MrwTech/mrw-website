@@ -144,3 +144,11 @@ img{max-width:100%}
 @keyframes bob{50%{transform:translateY(-5px) rotate(.6deg)}}
 .bag .lg{height:56px}
 @media(prefers-reduced-motion:reduce){.bag .food img{animation:none}}
+
+/* back-to-top button: shows once you are past the first screen */
+.totop{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;text-decoration:none;font:600 10px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 10px 24px rgba(0,0,0,.25);opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .3s,transform .3s cubic-bezier(.2,.8,.2,1),background .2s}
+.totop svg{width:22px;height:22px}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:var(--redd)}
+.totop:focus-visible{outline:3px solid #161616;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.totop{transition:none}}

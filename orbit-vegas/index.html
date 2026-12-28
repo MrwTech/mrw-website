@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>M.R. Whitsett Inc. | Restaurants at Harry Reid International Airport</title>
+  <meta name="description" content="M.R. Whitsett Inc. runs Port of Subs, Popeyes, Great American Bagel, TCBY and Mrs. Fields inside Harry Reid International Airport in Las Vegas.">
+  <link rel="icon" href="../assets/img/mrw-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=vegas-1228b">
+</head>
+<body>
+<canvas id="vegas" class="vegas" aria-hidden="true"></canvas>
+<div class="vegas-src" hidden>
+  <img data-k="sky" src="../assets/layers/strip/sky.jpg" alt=""><img data-k="sky_d" src="../assets/layers/strip/sky_dusk.jpg" alt=""><img data-k="sky_n" src="../assets/layers/strip/sky_night.jpg" alt="">
+  <img data-k="mtn" src="../assets/layers/strip/mountains.webp?v=2" alt=""><img data-k="mtn_d" src="../assets/layers/strip/mountains_dusk.webp?v=2" alt=""><img data-k="mtn_n" src="../assets/layers/strip/mountains_night.webp?v=2" alt="">
+  <img data-k="city" src="../assets/layers/strip/city.webp" alt=""><img data-k="city_d" src="../assets/layers/strip/city_dusk.webp" alt=""><img data-k="city_n" src="../assets/layers/strip/city_night.webp" alt="">
+  <img data-k="apt" src="../assets/layers/strip/airport.webp" alt=""><img data-k="apt_d" src="../assets/layers/strip/airport_dusk.webp" alt=""><img data-k="apt_n" src="../assets/layers/strip/airport_night.webp" alt="">
+</div>
+<header class="nav">
+  <div class="in">
+    <a class="logo" href="#top" aria-label="M.R. Whitsett Inc. home"><img class="i" src="../assets/img/mrw-icon.png" alt=""><img class="w" src="../assets/img/mrw-wordmark.png" alt="M.R. Whitsett Inc."></a>
+    <nav class="links" aria-label="Main"><a href="#about">About</a><a href="#brands">Our brands</a><a href="#careers">Careers</a><a href="#contact">Contact</a></nav>
+    <a class="btn red shine" href="#careers">Now hiring</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="in">
+    <div>
+      <h1><span>Great food</span><span>at the gate</span><span>since 1993.</span></h1>
+      <p>M.R. Whitsett Inc. runs restaurants inside Harry Reid International Airport across the B, C and D concourses, open 4 a.m. to midnight.</p>
+      <div class="cta"><a class="btn white" href="#brands">See our restaurants</a><a class="btn ghost" href="#careers">Join our team</a></div>
+    </div>
+    <div class="orbitbox" id="orbit" aria-label="Our brands: Port of Subs, Popeyes Louisiana Kitchen, Great American Bagel, TCBY and Mrs. Fields" role="img">
+      <div class="ring"></div><div class="ring r2"></div>
+      <div class="core"><img src="../assets/img/mrw-icon-white.png" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<div class="in boardwrap">
+  <div class="board" role="table" aria-label="Our restaurants at Harry Reid International Airport">
+    <div class="btop"><b>DEPARTURES · NOW SERVING</b><span class="clock" id="clock">--:--</span></div>
+    <div class="scroll">
+      <div class="frow h" role="row"><span class="col1" role="columnheader">Gate</span><span class="col2" role="columnheader">Restaurant</span><span class="col3" role="columnheader">Conc.</span><span class="col4" role="columnheader">Status</span></div>
+      <div id="flaps"></div>
+    </div>
+  </div>
+</div>
+
+<section class="band sec about" id="about">
+  <div class="in">
+    <figure class="mission">
+      <figcaption>Our mission</figcaption>
+      <blockquote>&ldquo;Consistently providing the traveling customer with impeccable service.&rdquo;</blockquote>
+    </figure>
+    <div class="grid">
+      <h2>A pioneer franchisee at Harry Reid International</h2>
+      <div>
+        <p>Founded in Nevada in October 1993, M.R. Whitsett Inc. was one of the first restaurant franchisees inside the airport. We are 100% minority-owned and operated.</p>
+        <p>Customer satisfaction is our first concern, and our brands are built on years of learning from our guests. Our goal is simple: impeccable service for every traveler, whether they have an hour to spare or ten minutes to boarding.</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-n="1993">1993</b><span>Founded in Nevada</span></div>
+      <div class="stat"><b data-n="5">5</b><span>Food and beverage locations</span></div>
+      <div class="stat"><b data-n="3">3</b><span>Concourses: B, C and D</span></div>
+      <div class="stat"><b data-n="100" data-s="%">100%</b><span>Minority-owned and operated</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="brands" style="padding-top:0">
+  <div class="in">
+    <h2>Our brands, coming around</h2>
+    <p class="lede">National favorites, run by a local Las Vegas team. Hover the belt to stop it.</p>
+  </div>
+  <div class="in"><div class="belt"><div class="track" id="track"></div></div></div>
+</section>
+
+<section class="band careers sec" id="careers">
+  <div class="in grid">
+    <div>
+      <h2>Your boarding pass to a new job</h2>
+      <p class="lede">We value a people-focused culture and a supportive place to grow. Full-time team members get real benefits.</p>
+      <div class="perks"><div class="perk"><i></i>Retirement plan</div><div class="perk"><i style="animation-delay:.3s"></i>Paid vacation</div><div class="perk"><i style="animation-delay:.6s"></i>Health insurance</div><div class="perk"><i style="animation-delay:.9s"></i>Dental insurance</div></div>
+    </div>
+    <div class="passes" id="passes"></div>
+  </div>
+</section>
+
+<section class="band close" id="contact">
+  <svg class="trail" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path class="dash" d="M-20 260 C 300 260, 600 80, 1220 40" fill="none" stroke="#fff" stroke-width="4"/></svg>
+  <div class="in">
+    <div><h2>Join our success</h2><p>Apply for a position or send us a message through our online form. We read every one.</p></div>
+    <a class="btn white shine" href="https://form.jotform.com/220324901155142">Apply or contact us</a>
+  </div>
+</section>
+</main>
+
+<a class="totop" id="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Top</span></a>
+<footer>
+  <div class="in">
+    <img src="../assets/img/mrw-wordmark-white.png" alt="M.R. Whitsett Inc.">
+    <span>Harry Reid International Airport · Las Vegas, Nevada</span>
+    <span>© <span id="yr">2026</span> M.R. Whitsett Inc. All rights reserved.</span>
+  </div>
+</footer>
+
+<script src="js/main.js?v=vegas-1228b"></script>
+</body>
+</html>
