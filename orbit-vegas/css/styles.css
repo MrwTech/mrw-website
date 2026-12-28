@@ -174,3 +174,31 @@ html{background:#9cc3e6}body{background:transparent!important}
 .hero p{background:rgba(20,20,24,.38);padding:12px 16px;border-radius:14px;margin-left:-16px;backdrop-filter:none}
 .hero .btn.line,.hero .btn.ghost,.hero .btn.outline{background:rgba(20,20,24,.38)}
 @media(max-width:900px){.hero p{margin-left:0}}
+
+/* ---------- Find us ---------- */
+.hours{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0 0;font-size:17px}
+.hours .open{font:600 13px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;border-radius:999px;background:#161616;color:#fff}
+.hours .open.yes{background:#1f7a3d}.hours .open.no{background:#7a1f1f}
+.mgrid{margin-top:28px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:28px;align-items:center}
+.mapbox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px;position:relative}
+.mapbox svg{display:block;width:100%;height:auto}
+.pin{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.go .pin{animation:drop .6s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(.3s + var(--i)*.18s)}
+@keyframes drop{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
+.pin .halo{transform-box:fill-box;transform-origin:center;animation:halo 2s ease-out infinite}
+@keyframes halo{from{transform:scale(.6);opacity:.7}to{transform:scale(2.2);opacity:0}}
+.pin.on .dot{fill:#161616}
+.pin text{font:600 21px Oswald,sans-serif;fill:#161616;paint-order:stroke;stroke:#fff;stroke-width:5px}
+.tram{offset-path:path('M492 250 C560 300 660 322 820 326');animation:tram 4s ease-in-out infinite alternate}
+@keyframes tram{from{offset-distance:0%}to{offset-distance:100%}}
+.note{font-size:13px;color:var(--mute);margin:8px 6px 2px}
+.stores{display:grid;gap:8px}
+.store{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer;min-height:56px;transition:transform .2s,border-color .2s}
+.store:hover,.store.on{transform:translateX(6px);border-color:var(--red)}
+.store b{font:700 18px Oswald,sans-serif;background:var(--red);color:#fff;border-radius:6px;min-width:52px;text-align:center;padding:2px 6px}
+.store span{font-weight:600}
+.store small{display:block;color:var(--mute);font-weight:400}
+@media(max-width:860px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.pin{opacity:1}}
+.hours .open.yes{animation:breath 2.6s ease-in-out infinite}
+@keyframes breath{50%{box-shadow:0 0 0 7px rgba(31,122,61,.18)}}

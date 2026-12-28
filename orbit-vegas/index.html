@@ -8,7 +8,7 @@
   <link rel="icon" href="../assets/img/mrw-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=vegas-1228d">
+  <link rel="stylesheet" href="css/styles.css?v=vegas-1228e">
 </head>
 <body>
 <canvas id="vegas" class="vegas" aria-hidden="true"></canvas>
@@ -21,7 +21,7 @@
 <header class="nav">
   <div class="in">
     <a class="logo" href="#top" aria-label="M.R. Whitsett Inc. home"><img class="i" src="../assets/img/mrw-icon.png" alt=""><img class="w" src="../assets/img/mrw-wordmark.png" alt="M.R. Whitsett Inc."></a>
-    <nav class="links" aria-label="Main"><a href="#about">About</a><a href="#brands">Our brands</a><a href="#careers">Careers</a><a href="#contact">Contact</a></nav>
+    <nav class="links" aria-label="Main"><a href="#about">About</a><a href="#brands">Our brands</a><a href="#find">Find us</a><a href="#careers">Careers</a><a href="#contact">Contact</a></nav>
     <a class="btn red shine" href="#careers">Now hiring</a>
   </div>
 </header>
@@ -81,6 +81,25 @@
   <div class="in"><div class="belt"><div class="track" id="track"></div></div></div>
 </section>
 
+<section class="band sec find" id="find">
+  <div class="in">
+    <h2>Find us past security</h2>
+    <div class="hours"><span class="open" id="opennow">Open daily</span><span>Every location, every day: <b>4&nbsp;a.m. to midnight</b></span></div>
+    <p class="lede">Pick a restaurant to spot it on the map. The D gates are a short tram ride from the main terminal.</p>
+    <div class="mgrid">
+      <div class="mapbox" id="mapbox">
+        <svg viewBox="0 0 1116 561" role="img" aria-label="Map of Harry Reid International Airport showing our restaurants in the B, C and D gates">
+          <image href="../assets/img/las-terminal-map.png" x="0" y="0" width="1116" height="561"/>
+          <g class="tram"><rect x="-14" y="-8" width="28" height="16" rx="4" fill="#E4111A" stroke="#fff" stroke-width="3"/></g>
+          <g id="pins"></g>
+        </svg>
+        <p class="note">Terminal map: Harry Reid International Airport. The thin gray line is the tram to the D gates.</p>
+      </div>
+      <div class="stores" id="stores"></div>
+    </div>
+  </div>
+</section>
+
 <section class="band careers sec" id="careers">
   <div class="in grid">
     <div>
@@ -110,6 +129,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=vegas-1228d"></script>
+<script src="js/main.js?v=vegas-1228e"></script>
 </body>
 </html>
