@@ -8,8 +8,9 @@ Two animated website concepts for mrwhitsettinc.com. Each one is plain HTML, CSS
 mrw-website/
   index.html          Picker page linking to both concepts
   assets/img/         Logos shared by both concepts, plus the Takeoff night hero photo
-  motion/             Concept 1: takeoff, flipping board, baggage belt
-  orbit/              Concept 2: brands orbit the W, terminal map
+  motion/             Motion: plane takeoff, flipping board, baggage belt
+  orbit/              Orbit: night photo hero with brands orbiting the W, flipping board
+  old-orbit/          Old orbit concept with the terminal map (not linked from the start page)
   tools/              generate-image.mjs, a one-off image helper (see below)
   .env.example        Template for the image helper's settings
     index.html        Page markup (inside each concept folder)
@@ -33,7 +34,7 @@ You can also double-click any `index.html` to open it in a browser. Fonts load f
 - **Stores, gates, brands and jobs:** the lists at the top of each `js/main.js` (`stores`, `brands`, `jobs`).
 - **Apply / contact link:** search for `form.jotform.com` in `main.js` and `index.html`.
 - **Logos:** replace files in `assets/img/` and keep the same file names.
-- **Takeoff hero background:** the night photo is `assets/img/hero-night.jpg`, set in the `.hero` rule in `motion/css/styles.css`. `hero-source.jpg` is the original daytime photo it was made from.
+- **Takeoff hero background:** the night photo is `assets/img/hero-night.jpg`, set in the `.hero` rule in `orbit/css/styles.css`. `hero-source.jpg` is the original daytime photo it was made from.
 
 ## Publishing
 

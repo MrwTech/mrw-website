@@ -33,25 +33,6 @@ flip();const flipTimer=setInterval(flip,15000);
 const bag=(b,i,d)=>`<article class="bag${d?' dup':''}" style="--t:${[-2,1.5,-1,2,-1.5][i%5]}deg"${d?' aria-hidden="true"':''}><div class="lg"><img src="../assets/img/${esc(b.img)}" alt="${d?'':esc(b.name)+' logo'}"></div><h3>${esc(b.name)}</h3><p>${esc(b.desc)}</p><div class="tags">${b.gates.map(g=>`<span class="tag${g.length<5?' r':''}">${esc(g.length<5?'GATE '+g:g.toUpperCase())}</span>`).join('')}</div></article>`;
 document.getElementById('track').innerHTML=brands.map((b,i)=>bag(b,i,false)).join('')+brands.map((b,i)=>bag(b,i,true)).join('');
 document.getElementById('passes').innerHTML=jobs.map((j,i)=>`<div class="pass"><div class="m"><small>NOW BOARDING · SEAT ${String.fromCharCode(65+i)}${12+i*3}</small><h3>${esc(j[0])}</h3><p>${esc(j[1])}</p></div><div class="stub"><div class="bars" aria-hidden="true">${'<i></i>'.repeat(14)}</div><a class="btn red" href="${APPLY}">Apply</a></div></div>`).join('');
-/* hero orbit */
-const box=document.getElementById('orbit');
-const chips=['portofsubs','popeyes','gab','tcby','mrsfields'].map(n=>{const d=document.createElement('div');d.className='chip';d.innerHTML=`<img src="../assets/img/${n}.png" alt="">`;box.appendChild(d);return d});
-let ang=0,paused=false,last=performance.now();
-box.addEventListener('mouseenter',()=>paused=true);box.addEventListener('mouseleave',()=>paused=false);
-function place(){
- const W=box.clientWidth,H=box.clientHeight,rx=W*.40,ry=H*.17,cx=W/2,cy=H/2,tilt=-12*Math.PI/180;
- chips.forEach((c,i)=>{
-  const a=ang+i*2*Math.PI/chips.length,x0=Math.cos(a)*rx,y0=Math.sin(a)*ry;
-  const x=cx+x0*Math.cos(tilt)-y0*Math.sin(tilt),y=cy+x0*Math.sin(tilt)+y0*Math.cos(tilt);
-  const depth=(Math.sin(a)+1)/2,s=.72+.38*depth;
-  c.style.transform=`translate(${x-c.offsetWidth/2}px,${y-c.offsetHeight/2}px) scale(${s.toFixed(3)})`;
-  c.style.zIndex=depth>.5?3:1;c.style.opacity=(.6+.4*depth).toFixed(2);
- });
-}
-function loop(now){if(!paused)ang+=(now-last)*0.00035;last=now;place();requestAnimationFrame(loop)}
-place();
-if(!reduce)requestAnimationFrame(loop);
-new ResizeObserver(place).observe(box);
 const clock=document.getElementById('clock');
 const tick=()=>{clock.textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:TZ})};
 tick();const clockTimer=setInterval(tick,30000);

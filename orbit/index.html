@@ -7,15 +7,15 @@
   <meta name="description" content="M.R. Whitsett Inc. runs Port of Subs, Popeyes, Great American Bagel, TCBY and Mrs. Fields inside Harry Reid International Airport in Las Vegas.">
   <link rel="icon" href="../assets/img/mrw-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 <header class="nav">
   <div class="in">
     <a class="logo" href="#top" aria-label="M.R. Whitsett Inc. home"><img class="i" src="../assets/img/mrw-icon.png" alt=""><img class="w" src="../assets/img/mrw-wordmark.png" alt="M.R. Whitsett Inc."></a>
-    <nav class="links" aria-label="Main"><a href="#map">Find us</a><a href="#story">Our story</a><a href="#careers">Careers</a><a href="#contact">Contact</a></nav>
-    <a class="btn red" href="#careers">Now hiring</a>
+    <nav class="links" aria-label="Main"><a href="#about">About</a><a href="#brands">Our brands</a><a href="#careers">Careers</a><a href="#contact">Contact</a></nav>
+    <a class="btn red shine" href="#careers">Now hiring</a>
   </div>
 </header>
 
@@ -23,9 +23,9 @@
 <section class="hero">
   <div class="in">
     <div>
-      <h1>Five favorites. <em>One team</em> at the gate.</h1>
-      <p>Since 1993, M.R. Whitsett Inc. has served travelers inside Harry Reid International Airport, across the B, C and D concourses, from 4 a.m. to midnight.</p>
-      <div class="cta"><a class="btn red" href="#map">Find our restaurants</a><a class="btn line" href="#careers">Join our team</a></div>
+      <h1><span>Great food</span><span>at the gate</span><span>since 1993.</span></h1>
+      <p>M.R. Whitsett Inc. runs restaurants inside Harry Reid International Airport across the B, C and D concourses, open 4 a.m. to midnight.</p>
+      <div class="cta"><a class="btn white" href="#brands">See our restaurants</a><a class="btn ghost" href="#careers">Join our team</a></div>
     </div>
     <div class="orbitbox" id="orbit" aria-label="Our brands: Port of Subs, Popeyes Louisiana Kitchen, Great American Bagel, TCBY and Mrs. Fields" role="img">
       <div class="ring"></div><div class="ring r2"></div>
@@ -34,56 +34,58 @@
   </div>
 </section>
 
-<div class="mqwrap" aria-hidden="true"><div class="marquee">
-  <div class="mrow" id="m1"></div>
-  <div class="mrow b" id="m2"></div>
-</div></div>
+<div class="in boardwrap">
+  <div class="board" role="table" aria-label="Our restaurants at Harry Reid International Airport">
+    <div class="btop"><b>DEPARTURES · NOW SERVING</b><span class="clock" id="clock">--:--</span></div>
+    <div class="scroll">
+      <div class="frow h" role="row"><span class="col1" role="columnheader">Gate</span><span class="col2" role="columnheader">Restaurant</span><span class="col3" role="columnheader">Conc.</span><span class="col4" role="columnheader">Status</span></div>
+      <div id="flaps"></div>
+    </div>
+  </div>
+</div>
 
-<section class="band map" id="map">
+<section class="band sec about" id="about">
   <div class="in">
-    <h2>Find us past security</h2>
-    <p class="lede">Pick a restaurant to spot it on the map. The D gates are a short tram ride from the main terminal.</p>
     <div class="grid">
-      <div class="mapbox" id="mapbox">
-        <svg viewBox="0 0 1116 561" role="img" aria-label="Map of Harry Reid International Airport showing our restaurants in the B, C and D gates">
-          <image href="../assets/img/las-terminal-map.png" x="0" y="0" width="1116" height="561"/>
-          <g class="tram"><rect x="-14" y="-8" width="28" height="16" rx="4" fill="#E4111A" stroke="#fff" stroke-width="3"/></g>
-          <g id="pins"></g>
-        </svg>
-        <p class="note">Terminal map: Harry Reid International Airport. The thin gray line is the tram to the D gates.</p>
+      <h2>A pioneer franchisee at Harry Reid International</h2>
+      <div>
+        <p>Founded in Nevada in October 1993, M.R. Whitsett Inc. was one of the first restaurant franchisees inside the airport. We are 100% minority-owned and operated.</p>
+        <p>Customer satisfaction is our first concern, and our brands are built on years of learning from our guests. Our goal is simple: impeccable service for every traveler, whether they have an hour to spare or ten minutes to boarding.</p>
       </div>
-      <div class="stores" id="stores"></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-n="1993">1993</b><span>Founded in Nevada</span></div>
+      <div class="stat"><b data-n="5">5</b><span>Food and beverage locations</span></div>
+      <div class="stat"><b data-n="3">3</b><span>Concourses: B, C and D</span></div>
+      <div class="stat"><b data-n="100" data-s="%">100%</b><span>Minority-owned and operated</span></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="story" style="padding-top:0">
+<section class="band sec" id="brands" style="padding-top:0">
   <div class="in">
-    <h2>Our story, so far</h2>
-    <p class="lede">A Nevada company, 100% minority-owned and operated, built on years of learning from our guests.</p>
-    <div class="tl" id="tl">
-      <div class="step"><b>1</b><h3>1993</h3><p>Founded in Nevada in October 1993.</p></div>
-      <div class="step"><b>2</b><h3>Pioneer</h3><p>One of the first restaurant franchisees inside the airport.</p></div>
-      <div class="step"><b>3</b><h3>5 locations</h3><p>Food and beverage across the B, C and D concourses.</p></div>
-      <div class="step"><b>4</b><h3>Today</h3><p>Open 4 a.m. to midnight, every day, for every flight.</p></div>
-    </div>
+    <h2>Our brands, coming around</h2>
+    <p class="lede">National favorites, run by a local Las Vegas team. Hover the belt to stop it.</p>
   </div>
+  <div class="in"><div class="belt"><div class="track" id="track"></div></div></div>
 </section>
 
-<section class="band careers" id="careers">
-  <div class="in">
-    <h2>Grow your career with us</h2>
-    <p class="lede">We value a people-focused culture and a supportive place to grow. Full-time team members get real benefits.</p>
-    <div class="perks"><span class="perk"><i></i>Retirement plan</span><span class="perk"><i></i>Paid vacation</span><span class="perk"><i></i>Health insurance</span><span class="perk"><i></i>Dental insurance</span></div>
-    <div class="jobs" id="jobs"></div>
+<section class="band careers sec" id="careers" style="background:var(--soft)">
+  <div class="in grid">
+    <div>
+      <h2>Your boarding pass to a new job</h2>
+      <p class="lede">We value a people-focused culture and a supportive place to grow. Full-time team members get real benefits.</p>
+      <div class="perks"><div class="perk"><i></i>Retirement plan</div><div class="perk"><i style="animation-delay:.3s"></i>Paid vacation</div><div class="perk"><i style="animation-delay:.6s"></i>Health insurance</div><div class="perk"><i style="animation-delay:.9s"></i>Dental insurance</div></div>
+    </div>
+    <div class="passes" id="passes"></div>
   </div>
 </section>
 
 <section class="band close" id="contact">
-  <div class="wave" aria-hidden="true"></div><div class="wave w2" aria-hidden="true"></div><div class="wave w3" aria-hidden="true"></div>
+  <svg class="trail" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path class="dash" d="M-20 260 C 300 260, 600 80, 1220 40" fill="none" stroke="#fff" stroke-width="4"/></svg>
   <div class="in">
     <div><h2>Join our success</h2><p>Apply for a position or send us a message through our online form. We read every one.</p></div>
-    <a class="btn" href="https://form.jotform.com/220324901155142">Apply or contact us</a>
+    <a class="btn white shine" href="https://form.jotform.com/220324901155142">Apply or contact us</a>
   </div>
 </section>
 </main>
