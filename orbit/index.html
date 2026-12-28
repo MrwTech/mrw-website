@@ -45,22 +45,13 @@
     <p class="lede">Pick a restaurant to spot it on the map. The D gates are a short tram ride from the main terminal.</p>
     <div class="grid">
       <div class="mapbox" id="mapbox">
-        <svg viewBox="0 0 800 460" role="img" aria-label="Map of our restaurants in the B, C and D concourses">
-          <rect x="60" y="378" width="680" height="46" rx="23" fill="#F0EAD6"/>
-          <text x="400" y="408" text-anchor="middle" font-family="Oswald" font-weight="600" font-size="16" fill="#4f4a40" letter-spacing="2">TERMINAL 1 · SECURITY</text>
-          <path class="route" d="M200 378 L200 120" stroke="#161616" stroke-width="26" stroke-linecap="round" fill="none"/>
-          <path class="route r2" d="M400 378 L400 110" stroke="#161616" stroke-width="26" stroke-linecap="round" fill="none"/>
-          <path class="route r3" d="M620 250 L540 120 M620 250 L700 120 M620 250 L540 330 M620 250 L700 330" stroke="#161616" stroke-width="22" stroke-linecap="round" fill="none"/>
-          <circle cx="620" cy="250" r="30" fill="#161616"/>
-          <line x1="620" y1="378" x2="620" y2="282" stroke="#E4111A" stroke-width="3" stroke-dasharray="6 8"/>
-          <rect class="tram" x="-9" y="-6" width="18" height="12" rx="3" fill="#E4111A"/>
-          <text x="200" y="96" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="22" fill="#161616">B</text>
-          <text x="400" y="88" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="22" fill="#161616">C</text>
-          <text x="620" y="95" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="22" fill="#161616">D</text>
-          <text x="634" y="330" font-family="Inter" font-size="12" fill="#4f4a40">tram</text>
+        <svg viewBox="0 0 793 536" role="img" aria-label="Map of Harry Reid International Airport showing our restaurants in the B, C and D gates">
+          <image href="../assets/img/las-terminal-map.png" x="0" y="0" width="793" height="536"/>
+          <path id="tramRoute" d="M248 276 L296 318 L368 354 L544 358" fill="none" stroke="none"/>
+          <g class="tram"><rect x="-10" y="-6" width="20" height="12" rx="3" fill="#E4111A" stroke="#fff" stroke-width="2"/></g>
           <g id="pins"></g>
         </svg>
-        <p class="note">Simplified map, not to scale.</p>
+        <p class="note">Terminal map: Harry Reid International Airport. The orange line is the tram to the D gates.</p>
       </div>
       <div class="stores" id="stores"></div>
     </div>

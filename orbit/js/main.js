@@ -29,11 +29,11 @@ document.getElementById('m1').innerHTML=line+line;
 document.getElementById('m2').innerHTML=line+line;
 /* map */
 const stores=[
- {gate:'B25',name:'Port of Subs',more:'Plus TCBY and Mrs. Fields in the B gates',x:200,y:160},
- {gate:'C23',name:'Popeyes Louisiana Kitchen',more:'C concourse',x:400,y:150},
- {gate:'D4',name:'Port of Subs',more:'D gates, by tram',x:552,y:150},
- {gate:'D50',name:'Port of Subs',more:'D gates, by tram',x:690,y:300},
- {gate:'D',name:'Great American Bagel',more:'Plus TCBY and Mrs. Fields in the D gates',x:552,y:300}];
+ {gate:'B25',name:'Port of Subs',more:'Plus TCBY and Mrs. Fields in the B gates',x:146,y:318},
+ {gate:'C23',name:'Popeyes Louisiana Kitchen',more:'C gates',x:289,y:391},
+ {gate:'D4',name:'Port of Subs',more:'D gates, by tram',x:511,y:296},
+ {gate:'D50',name:'Port of Subs',more:'D gates, by tram',x:641,y:414},
+ {gate:'D',name:'Great American Bagel',more:'Plus TCBY and Mrs. Fields in the D gates',x:552,y:338}];
 document.getElementById('pins').innerHTML=stores.map((s,i)=>`<g class="pin" id="pin${i}" style="--i:${i}"><circle class="halo" cx="${s.x}" cy="${s.y}" r="12" fill="#E4111A" opacity=".5"/><path class="dot" d="M${s.x} ${s.y+4} c-14 -16 -16 -22 -16 -30 a16 16 0 0 1 32 0 c0 8 -2 14 -16 30z" fill="#E4111A" stroke="#fff" stroke-width="3"/><circle cx="${s.x}" cy="${s.y-26}" r="5" fill="#fff"/><text x="${s.x+22}" y="${s.y-18}">${esc(s.gate)}</text></g>`).join('');
 const list=document.getElementById('stores');
 list.innerHTML=stores.map((s,i)=>`<button class="store" type="button" data-i="${i}"><b>${esc(s.gate)}</b><span>${esc(s.name)}<small>${esc(s.more)}</small></span></button>`).join('');
