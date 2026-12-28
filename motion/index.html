@@ -8,13 +8,13 @@
   <link rel="icon" href="../assets/img/mrw-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=layers-1228">
+  <link rel="stylesheet" href="css/styles.css?v=layers-1228b">
 </head>
 <body>
 <header class="nav">
   <div class="in">
     <a class="logo" href="#top" aria-label="M.R. Whitsett Inc. home"><img class="i" src="../assets/img/mrw-icon.png" alt=""><img class="w" src="../assets/img/mrw-wordmark.png" alt="M.R. Whitsett Inc."></a>
-    <nav class="links" aria-label="Main"><a href="#restaurants">Restaurants</a><a href="#careers">Careers</a><a href="#contact">Contact</a></nav>
+    <nav class="links" aria-label="Main"><a href="#restaurants">Restaurants</a><a href="#find">Find us</a><a href="#careers">Careers</a><a href="#contact">Contact</a></nav>
     <a class="btn red" href="https://form.jotform.com/220324901155142">Now hiring</a>
   </div>
 </header>
@@ -56,6 +56,19 @@
         <figcaption>Our mission</figcaption>
         <blockquote>&ldquo;Consistently providing the traveling customer with impeccable service.&rdquo;</blockquote>
       </figure>
+      <div class="story">
+        <h2 class="rv">A pioneer franchisee at Harry Reid International</h2>
+        <div class="rv" style="--d:90ms">
+          <p>Founded in Nevada in October 1993, M.R. Whitsett Inc. was one of the first restaurant franchisees inside the airport. We are 100% minority-owned and operated.</p>
+          <p>Customer satisfaction is our first concern, and our brands are built on years of learning from our guests. Our goal is simple: impeccable service for every traveler, whether they have an hour to spare or ten minutes to boarding.</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat rv"><b data-n="1993">1993</b><span>Founded in Nevada</span></div>
+        <div class="stat rv" style="--d:70ms"><b data-n="5">5</b><span>Food and beverage locations</span></div>
+        <div class="stat rv" style="--d:140ms"><b data-n="3">3</b><span>Concourses: B, C and D</span></div>
+        <div class="stat rv" style="--d:210ms"><b data-n="100" data-s="%">100%</b><span>Minority-owned and operated</span></div>
+      </div>
     </div>
   </section>
 
@@ -128,6 +141,26 @@
   </section>
 
   <!-- Scene 3a: careers -->
+  <section class="find" id="find" aria-labelledby="find-h">
+    <div class="in">
+      <p class="eyebrow-d rv">Find us</p>
+      <h2 id="find-h" class="big rv">Past security,<br>by your gate</h2>
+      <div class="hours rv"><span class="open" id="opennow">Open daily</span><span>Every location, every day: <b>4&nbsp;a.m. to midnight</b></span></div>
+      <p class="sub rv">Pick a restaurant to spot it on the map. The D gates are a short tram ride from the main terminal.</p>
+      <div class="mgrid">
+        <div class="mapbox rv" id="mapbox">
+          <svg viewBox="0 0 1116 561" role="img" aria-label="Map of Harry Reid International Airport showing our restaurants in the B, C and D gates">
+            <image href="../assets/img/las-terminal-map.png" x="0" y="0" width="1116" height="561"/>
+            <g class="tram"><rect x="-14" y="-8" width="28" height="16" rx="4" fill="#E4111A" stroke="#fff" stroke-width="3"/></g>
+            <g id="pins"></g>
+          </svg>
+          <p class="note">Terminal map: Harry Reid International Airport. The thin gray line is the tram to the D gates.</p>
+        </div>
+        <div class="stores" id="stores"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="careers" id="careers" aria-labelledby="car-h">
     <div class="in">
       <p class="eyebrow-d rv">Careers</p>
@@ -177,6 +210,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=layers-1228"></script>
+<script src="js/main.js?v=layers-1228b"></script>
 </body>
 </html>
