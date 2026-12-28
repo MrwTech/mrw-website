@@ -45,9 +45,11 @@ function render(now){
   st.setProperty('--copy',c.toFixed(4));
   copy.classList.toggle('on',c>.6);
   renderRestaurants();
+  painter.hero(p,dusk,night);
   /* closing scene: golden hour to bright day */
   const cc=ease(clamp((sy-ctop+innerHeight*.35)/(crun+innerHeight*.35)));
   csticky.style.setProperty('--c',cc.toFixed(4));
+  painter.close(reduce?1:cc);
 }
 /* Scene 2: q (0 to 1) is how far through the concourse we are; each panel owns an equal slice of it.
    A panel is fully visible in the middle of its slice, slides in from the right and out to the left. */
@@ -55,6 +57,7 @@ function renderRestaurants(){
   if(reduce)return;
   const n=panels.length,q=clamp((sy-rtop)/rrun);
   rsticky.style.setProperty('--q',q.toFixed(4));
+  painter.hall(q);
   let now=clamp(Math.floor(q*n),0,n-1);
   panels.forEach((el,i)=>{
     const x=q*n-(i+.5);
@@ -69,8 +72,89 @@ function renderRestaurants(){
 dots.forEach((d,i)=>d.addEventListener('click',()=>{
   scrollTo({top:rtop+((i+.5)/panels.length)*rrun,behavior:reduce?'auto':'smooth'});
 }));
-const flags=new Map();
-function setFlag(el,name,on){const k=el.id+name;if(flags.get(k)!==on){flags.set(k,on);el.classList.toggle(name,on)}}
+
+/* Scenery is painted onto one canvas per depth group instead of a stack of full-screen <img> layers.
+   Chrome could not keep a dozen huge image layers rasterized while scrolling, so it briefly showed the layer behind
+   and then popped the front one back in. Drawing them ourselves each frame keeps every layer in step.
+   Each layer's motion is the same as the CSS it replaces: cover-fit pinned to the bottom, translateY then scale
+   around the bottom-centre. */
+const painter=(()=>{
+  const off={hero(){},hall(){},close(){}};
+  const test=document.createElement('canvas');
+  if(!test.getContext||!test.getContext('2d'))return off;
+  const imgOf=(root,sel)=>root.querySelector(sel);
+  const all=[...document.querySelectorAll('.layer img,.rlayer img,.clayer img')];
+  all.forEach(i=>{i.loading='eager';i.decoding='sync'});
+  function group(host,firstLayer,z,layers){
+    const c=document.createElement('canvas');c.className='paint';c.style.zIndex=z;c.setAttribute('aria-hidden','true');
+    host.insertBefore(c,firstLayer);
+    return {c,ctx:c.getContext('2d',{alpha:true}),layers,key:'',host};
+  }
+  const sc=document.getElementById('scene'),hs=document.getElementById('rsticky'),cs=document.getElementById('csticky');
+  const L=(root,sel)=>root.querySelector(sel);
+  const heroBack=group(sc,L(sc,'.sky'),0,[]),heroFront=group(sc,L(sc,'.mountains'),4,[]);
+  const hallBack=group(hs,L(hs,'.r-out'),0,[]),hallFront=group(hs,L(hs,'.r-floor'),3,[]);
+  const closeBack=group(cs,L(cs,'.c-sky'),0,[]),closeFront=group(cs,L(cs,'.c-mountains'),2,[]);
+  const groups=[heroBack,heroFront,hallBack,hallFront,closeBack,closeFront];
+  [sc,hs,cs].forEach(h=>h.classList.add('painted'));
+  all.forEach(i=>{if(!i.complete)i.addEventListener('load',()=>{groups.forEach(g=>g.key='');queue()},{once:true})});
+  const ready=i=>i&&i.complete&&i.naturalWidth>0;
+  function size(g){
+    const r=g.host.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5);
+    const w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));
+    if(g.c.width!==w||g.c.height!==h){g.c.width=w;g.c.height=h;g.key=''}
+    return r;
+  }
+  /* draw one picture: alpha, ty = shift down as a share of height, k = scale around bottom-centre, px = cover x-position */
+  function draw(ctx,W,H,img,a,ty,k,px){
+    if(a<=.002||!ready(img))return;
+    const iw=img.naturalWidth,ih=img.naturalHeight,s0=Math.max(W/iw,H/ih);
+    const dw=iw*s0*k,dh=ih*s0*k;
+    const dx=W/2+((W-iw*s0)*px-W/2)*k,dy=H+((H-ih*s0)-H)*k+ty*H;
+    ctx.globalAlpha=Math.min(1,a);ctx.drawImage(img,dx,dy,dw,dh);
+  }
+  function paint(g,key,fn){
+    const r=size(g);
+    if(r.bottom<0||r.top>innerHeight)return;           /* off screen: skip */
+    if(g.key===key)return;g.key=key;
+    const ctx=g.ctx,W=g.c.width,H=g.c.height;
+    ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,W,H);
+    fn(ctx,W,H);ctx.globalAlpha=1;
+  }
+  const H3=(root,cls)=>{const d=L(root,cls);return [d.querySelector('img:not(.d):not(.n)'),d.querySelector('img.d'),d.querySelector('img.n')]};
+  const sky=[L(sc,'.sky img'),L(sc,'.skydusk img'),L(sc,'.skynight img')];
+  const land=[['.mountains',.06,.07],['.city',.08,.15],['.airport',.12,.34]].map(([c,t,k])=>({im:H3(sc,c),t,k}));
+  const hallOut=L(hs,'.r-out img'),hallStruct=L(hs,'.r-struct img'),hallFloor=L(hs,'.r-floor img');
+  const cSky=[L(cs,'.c-sky img:not(.top)'),L(cs,'.c-sky img.top')];
+  const cLand=[['.c-mountains',.03,.05],['.c-city',.05,.10],['.c-airport',.08,.22]].map(([c,t,k])=>({im:[L(cs,c+' img:not(.top)'),L(cs,c+' img.top')],t,k}));
+  return {
+    hero(p,dusk,night){
+      const key=p.toFixed(4)+dusk.toFixed(3)+night.toFixed(3);
+      const ks=1+p*.05;
+      paint(heroBack,key,(x,W,H)=>{draw(x,W,H,sky[0],1,0,ks,.5);draw(x,W,H,sky[1],dusk,0,ks,.5);draw(x,W,H,sky[2],night,0,ks,.5)});
+      paint(heroFront,key,(x,W,H)=>land.forEach(l=>{
+        const ty=(1-p)*l.t,k=1+p*l.k;
+        draw(x,W,H,l.im[0],1,ty,k,.5);draw(x,W,H,l.im[1],dusk,ty,k,.5);draw(x,W,H,l.im[2],night,ty,k,.5);
+      }));
+    },
+    hall(q){
+      const key=q.toFixed(4),px=innerWidth<=820?.72:.5;
+      paint(hallBack,key+px,(x,W,H)=>{draw(x,W,H,hallOut,1,0,1+q*.07,px);draw(x,W,H,hallStruct,1,0,1+q*.16,px)});
+      paint(hallFront,key+px,(x,W,H)=>{
+        draw(x,W,H,hallFloor,1,0,1+q*.22,px);
+        /* the old CSS dimmed the floor with brightness(.72): darken only the floor's own pixels */
+        x.globalAlpha=1;x.globalCompositeOperation='source-atop';x.fillStyle='rgba(0,0,0,.28)';x.fillRect(0,0,W,H);
+      });
+    },
+    close(c){
+      const key=c.toFixed(4),px=innerWidth<=700?.6:.5;
+      paint(closeBack,key,(x,W,H)=>{draw(x,W,H,cSky[0],1,0,1,.5);draw(x,W,H,cSky[1],c,0,1,.5)});
+      paint(closeFront,key+px,(x,W,H)=>cLand.forEach(l=>{
+        const ty=(1-c)*l.t,k=1+c*l.k;draw(x,W,H,l.im[0],1,ty,k,px);draw(x,W,H,l.im[1],c,ty,k,px);
+      }));
+    }
+  };
+})();
 function queue(){if(!queued){queued=true;requestAnimationFrame(render)}}
 
 if(!reduce){
