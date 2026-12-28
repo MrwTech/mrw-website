@@ -67,8 +67,8 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .pin .halo{transform-box:fill-box;transform-origin:center;animation:halo 2s ease-out infinite}
 @keyframes halo{from{transform:scale(.6);opacity:.7}to{transform:scale(2.2);opacity:0}}
 .pin.on .dot{fill:#161616}
-.pin text{font:600 15px Oswald,sans-serif;fill:#161616;paint-order:stroke;stroke:#fff;stroke-width:5px}
-.tram{offset-path:path('M248 276 L296 318 L368 354 L544 358');animation:tram 4s ease-in-out infinite alternate}
+.pin text{font:600 21px Oswald,sans-serif;fill:#161616;paint-order:stroke;stroke:#fff;stroke-width:5px}
+.tram{offset-path:path('M492 250 C560 300 660 322 820 326');animation:tram 4s ease-in-out infinite alternate}
 @keyframes tram{from{offset-distance:0%}to{offset-distance:100%}}
 .note{font-size:13px;color:var(--mute);margin:8px 6px 2px}
 .stores{display:grid;gap:8px}

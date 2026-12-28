@@ -29,12 +29,12 @@ document.getElementById('m1').innerHTML=line+line;
 document.getElementById('m2').innerHTML=line+line;
 /* map */
 const stores=[
- {gate:'B25',name:'Port of Subs',more:'Plus TCBY and Mrs. Fields in the B gates',x:146,y:318},
- {gate:'C23',name:'Popeyes Louisiana Kitchen',more:'C gates',x:289,y:391},
- {gate:'D4',name:'Port of Subs',more:'D gates, by tram',x:511,y:296},
- {gate:'D50',name:'Port of Subs',more:'D gates, by tram',x:641,y:414},
- {gate:'D',name:'Great American Bagel',more:'Plus TCBY and Mrs. Fields in the D gates',x:552,y:338}];
-document.getElementById('pins').innerHTML=stores.map((s,i)=>`<g class="pin" id="pin${i}" style="--i:${i}"><circle class="halo" cx="${s.x}" cy="${s.y}" r="12" fill="#E4111A" opacity=".5"/><path class="dot" d="M${s.x} ${s.y+4} c-14 -16 -16 -22 -16 -30 a16 16 0 0 1 32 0 c0 8 -2 14 -16 30z" fill="#E4111A" stroke="#fff" stroke-width="3"/><circle cx="${s.x}" cy="${s.y-26}" r="5" fill="#fff"/><text x="${s.x+22}" y="${s.y-18}">${esc(s.gate)}</text></g>`).join('');
+ {gate:'B25',name:'Port of Subs',more:'Plus TCBY and Mrs. Fields in the B gates',x:236,y:360},
+ {gate:'C23',name:'Popeyes Louisiana Kitchen',more:'C gates',x:556,y:432},
+ {gate:'D4',name:'Port of Subs',more:'D gates, by tram',x:792,y:272},
+ {gate:'D50',name:'Port of Subs',more:'D gates, by tram',x:1000,y:362},
+ {gate:'D',name:'Great American Bagel',more:'Plus TCBY and Mrs. Fields in the D gates',x:866,y:322}];
+document.getElementById('pins').innerHTML=stores.map((s,i)=>`<g class="pin" id="pin${i}" style="--i:${i}"><circle class="halo" cx="${s.x}" cy="${s.y}" r="16" fill="#E4111A" opacity=".5"/><path class="dot" d="M${s.x} ${s.y+5} c-20 -22 -22 -31 -22 -42 a22 22 0 0 1 44 0 c0 11 -2 20 -22 42z" fill="#E4111A" stroke="#fff" stroke-width="4"/><circle cx="${s.x}" cy="${s.y-36}" r="7" fill="#fff"/><text x="${s.x+28}" y="${s.y-26}">${esc(s.gate)}</text></g>`).join('');
 const list=document.getElementById('stores');
 list.innerHTML=stores.map((s,i)=>`<button class="store" type="button" data-i="${i}"><b>${esc(s.gate)}</b><span>${esc(s.name)}<small>${esc(s.more)}</small></span></button>`).join('');
 function pick(i){list.querySelectorAll('.store').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));document.querySelectorAll('.pin').forEach((p,k)=>p.classList.toggle('on',k===i))}
