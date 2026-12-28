@@ -36,8 +36,13 @@ function render(now){
   const W=scene.clientWidth,H=scene.clientHeight;
   const st=scene.style;
   st.setProperty('--p',p.toFixed(4));
-  st.setProperty('--dusk',span(p,.08,.46).toFixed(4));          /* day -> sunset */
-  st.setProperty('--night',span(p,.44,.84).toFixed(4));         /* sunset -> full night, Strip blazing */
+  const dusk=span(p,.08,.46),night=span(p,.44,.84);
+  st.setProperty('--dusk',dusk.toFixed(4));          /* day -> sunset */
+  st.setProperty('--night',night.toFixed(4));        /* sunset -> full night, Strip blazing */
+  /* skip drawing pictures that are fully hidden: fewer full-screen layers for the graphics chip each frame */
+  setFlag(scene,'no-base',dusk>.999||night>.999);
+  setFlag(scene,'no-dusk',dusk<.001||night>.999);
+  setFlag(scene,'no-night',night<.001);
   st.setProperty('--ink-t',span(p,.3,.4).toFixed(4));
   st.setProperty('--hl-out',span(p,.7,.88).toFixed(4));
   const c=span(p,.64,.9);
@@ -45,7 +50,10 @@ function render(now){
   copy.classList.toggle('on',c>.6);
   renderRestaurants();
   /* closing scene: golden hour to bright day */
-  csticky.style.setProperty('--c',ease(clamp((sy-ctop+innerHeight*.35)/(crun+innerHeight*.35))).toFixed(4));
+  const cc=ease(clamp((sy-ctop+innerHeight*.35)/(crun+innerHeight*.35)));
+  csticky.style.setProperty('--c',cc.toFixed(4));
+  setFlag(csticky,'no-top',cc<.001);
+  setFlag(csticky,'no-under',cc>.999);
 }
 /* Scene 2: q (0 to 1) is how far through the concourse we are; each panel owns an equal slice of it.
    A panel is fully visible in the middle of its slice, slides in from the right and out to the left. */
@@ -67,6 +75,8 @@ function renderRestaurants(){
 dots.forEach((d,i)=>d.addEventListener('click',()=>{
   scrollTo({top:rtop+((i+.5)/panels.length)*rrun,behavior:reduce?'auto':'smooth'});
 }));
+const flags=new Map();
+function setFlag(el,name,on){const k=el.id+name;if(flags.get(k)!==on){flags.set(k,on);el.classList.toggle(name,on)}}
 function queue(){if(!queued){queued=true;requestAnimationFrame(render)}}
 
 if(!reduce){
@@ -79,4 +89,11 @@ const rv=[...document.querySelectorAll('.rv')];
 if(reduce||!('IntersectionObserver' in window)){rv.forEach(e=>e.classList.add('seen'))}
 else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});rv.forEach(e=>io.observe(e))}
 measure();render(0);
+/* decode every scene picture up front, so the first sunset or concourse frame doesn't stall while images unpack */
+addEventListener('load',()=>{
+  document.querySelectorAll('.scene img,.rlayer img,.clayer img').forEach(img=>{
+    img.loading='eager';
+    if(img.decode)img.decode().catch(()=>{});
+  });
+});
 }
