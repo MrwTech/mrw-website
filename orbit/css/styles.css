@@ -135,3 +135,12 @@ img{max-width:100%}
 .mission figcaption{font:600 13px/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 16px}
 .mission blockquote{margin:0 auto;max-width:22ch;font:600 clamp(30px,4vw,52px)/1.08 Oswald,'Arial Narrow',sans-serif;color:var(--red);letter-spacing:-.005em}
 .foot-mission{font-style:italic;color:#d8d2c0;flex-basis:100%;order:3;padding-top:14px;border-top:1px solid #2a2a2a}
+
+/* food riding the belt with each restaurant: it bobs like luggage on the rollers */
+.bag{width:280px}
+.bag .food{height:170px;margin:-4px -6px 2px;border-radius:12px;background:radial-gradient(ellipse at 50% 62%,#f4efe2 0 52%,#fff 53%);display:flex;align-items:center;justify-content:center;overflow:visible}
+.bag .food img{max-height:150px;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(0,0,0,.22));animation:bob 1.6s ease-in-out infinite;animation-delay:calc(var(--t) * -.4s)}
+.bag:hover .food img{animation-play-state:paused;transform:scale(1.06)}
+@keyframes bob{50%{transform:translateY(-5px) rotate(.6deg)}}
+.bag .lg{height:56px}
+@media(prefers-reduced-motion:reduce){.bag .food img{animation:none}}

@@ -30,7 +30,7 @@ function flip(){
  });
 }
 flip();const flipTimer=setInterval(flip,15000);
-const bag=(b,i,d)=>`<article class="bag${d?' dup':''}" style="--t:${[-2,1.5,-1,2,-1.5][i%5]}deg"${d?' aria-hidden="true"':''}><div class="lg"><img src="../assets/img/${esc(b.img)}" alt="${d?'':esc(b.name)+' logo'}"></div><h3>${esc(b.name)}</h3><p>${esc(b.desc)}</p><div class="tags">${b.gates.map(g=>`<span class="tag${g.length<5?' r':''}">${esc(g.length<5?'GATE '+g:g.toUpperCase())}</span>`).join('')}</div></article>`;
+const bag=(b,i,d)=>`<article class="bag${d?' dup':''}" style="--t:${[-2,1.5,-1,2,-1.5][i%5]}deg"${d?' aria-hidden="true"':''}><div class="food"><img src="../assets/photos/${esc(b.img.replace('.png','-food.webp'))}" alt="${d?'':'Food from '+esc(b.name)}" loading="lazy" decoding="async"></div><div class="lg"><img src="../assets/img/${esc(b.img)}" alt="${d?'':esc(b.name)+' logo'}"></div><h3>${esc(b.name)}</h3><p>${esc(b.desc)}</p><div class="tags">${b.gates.map(g=>`<span class="tag${g.length<5?' r':''}">${esc(g.length<5?'GATE '+g:g.toUpperCase())}</span>`).join('')}</div></article>`;
 document.getElementById('track').innerHTML=brands.map((b,i)=>bag(b,i,false)).join('')+brands.map((b,i)=>bag(b,i,true)).join('');
 document.getElementById('passes').innerHTML=jobs.map((j,i)=>`<div class="pass"><div class="m"><small>NOW BOARDING · SEAT ${String.fromCharCode(65+i)}${12+i*3}</small><h3>${esc(j[0])}</h3><p>${esc(j[1])}</p></div><div class="stub"><div class="bars" aria-hidden="true">${'<i></i>'.repeat(14)}</div><a class="btn red" href="${APPLY}">Apply</a></div></div>`).join('');
 /* hero orbit */
