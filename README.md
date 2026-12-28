@@ -8,7 +8,7 @@ Two animated website concepts for mrwhitsettinc.com. Each one is plain HTML, CSS
 mrw-website/
   index.html          Picker page linking to both concepts
   assets/img/         Logos shared by both concepts, plus the Takeoff night hero photo
-  motion/             Motion: plane takeoff, flipping board, baggage belt
+  motion/             Motion: layered parallax scroll site (from the mrw_website_v2 repo)
   orbit/              Orbit: night photo hero with brands orbiting the W, flipping board
   old-orbit/          Old orbit concept with the terminal map (not linked from the start page)
   tools/              generate-image.mjs, a one-off image helper (see below)

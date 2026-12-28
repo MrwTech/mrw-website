@@ -1,45 +1,82 @@
 {
-const TZ='America/Los_Angeles';
-const APPLY='https://form.jotform.com/220324901155142';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const stores=[['B25','PORT OF SUBS','B'],['C23','POPEYES','C'],['D4','PORT OF SUBS','D'],['D50','PORT OF SUBS','D'],['D','GREAT AMERICAN BAGEL','D']];
-const brands=[
- {img:'portofsubs.png',name:'Port of Subs',desc:'Sliced-fresh subs, salads and breakfast sandwiches.',gates:['B25','D4','D50']},
- {img:'popeyes.png',name:'Popeyes Louisiana Kitchen',desc:'Louisiana-style fried chicken and the famous sandwich.',gates:['C23']},
- {img:'gab.png',name:'Great American Bagel',desc:'Fresh-baked bagels and coffee for early flights.',gates:['D gates']},
- {img:'tcby.png',name:'TCBY',desc:'Frozen yogurt with toppings before takeoff.',gates:['B gates','D gates']},
- {img:'mrsfields.png',name:'Mrs. Fields',desc:'Warm cookies and brownies to take on board.',gates:['B gates','D gates']}];
-const jobs=[['Fast Food Worker','Take orders, prepare food and keep the line moving.'],['Porter','Keep dining areas and kitchens clean and stocked.'],['Fast Food Lead / Supervisor','Run shifts, coach the crew and handle guest issues.'],['Fast Food Manager','Lead a location: staffing, inventory and food safety.'],['Office Administrator','Support payroll, scheduling and office operations.']];
-const hour=()=>+new Intl.DateTimeFormat('en-US',{hour:'numeric',hourCycle:'h23',timeZone:TZ}).format(new Date());
-const status=()=>hour()>=4?'OPEN':'4AM';
-const pad=(s,n)=>(s+' '.repeat(n)).slice(0,n);
-const W=[4,20,1,4];
-const lines=stores.map(s=>[pad(s[0],W[0]),pad(s[1],W[1]),pad(s[2],W[2]),pad(status(),W[3])]);
-const cell=(ch,cls)=>`<span class="c ${cls}">${ch===' '?'&nbsp;':esc(ch)}</span>`;
-document.getElementById('flaps').innerHTML=lines.map(l=>`<div class="frow" role="row">${l.map((t,i)=>`<span class="cells col${i+1}" role="cell" aria-label="${esc(t.trim())}">${[...t].map(ch=>cell(ch,i===0&&ch!==' '?'r':i===3?'g':'')).join('')}</span>`).join('')}</div>`).join('');
-const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-function flip(){
- if(reduce)return;
- document.querySelectorAll('#flaps .frow').forEach((row,ri)=>{
-  row.querySelectorAll('.c').forEach((c,ci)=>{
-   const fin=c.textContent; if(fin.trim()===''||fin===' ')return;
-   let n=6+((ci*7+ri*3)%9);
-   const t=setInterval(()=>{c.textContent=--n>0?CH[(Math.random()*CH.length)|0]:fin; if(n<=0)clearInterval(t)},55);
+const $=id=>document.getElementById(id);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ease=t=>t*t*(3-2*t);
+const span=(p,a,b)=>ease(clamp((p-a)/(b-a)));
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+const stage=$('stage'),scene=$('scene'),copy=$('copy');
+$('yr').textContent=new Date().getFullYear();
+
+const rwrap=$('restaurants'),rsticky=$('rsticky'),rnow=$('rnow');
+const panels=[...document.querySelectorAll('.panel')],dots=[...document.querySelectorAll('.dot')];
+const cwrap=$('contact'),csticky=$('csticky');
+let top=0,runway=1,rtop=0,rrun=1,ctop=0,crun=1,queued=false,active=-1;
+/* sy chases the real scroll position a little behind it, so wheel notches and touch flicks glide instead of stepping */
+let sy=scrollY,last=0;
+function measure(){
+  top=stage.getBoundingClientRect().top+scrollY;
+  runway=Math.max(1,stage.offsetHeight-scene.parentElement.offsetHeight);
+  rtop=rwrap.getBoundingClientRect().top+scrollY;
+  rrun=Math.max(1,rwrap.offsetHeight-rsticky.offsetHeight);
+  ctop=cwrap.getBoundingClientRect().top+scrollY;
+  crun=Math.max(1,cwrap.offsetHeight-csticky.offsetHeight);
+}
+
+function render(now){
+  queued=false;
+  if(reduce){sy=scrollY}
+  else{
+    const dt=Math.min(64,last?now-last:16);last=now;
+    sy+=(scrollY-sy)*(1-Math.exp(-dt/110));
+    if(Math.abs(scrollY-sy)<.3){sy=scrollY;last=0}else queue();
+  }
+  const p=reduce?0:clamp((sy-top)/runway);
+  const W=scene.clientWidth,H=scene.clientHeight;
+  const st=scene.style;
+  st.setProperty('--p',p.toFixed(4));
+  st.setProperty('--dusk',span(p,.08,.46).toFixed(4));          /* day -> sunset */
+  st.setProperty('--night',span(p,.44,.84).toFixed(4));         /* sunset -> full night, Strip blazing */
+  st.setProperty('--ink-t',span(p,.3,.4).toFixed(4));
+  st.setProperty('--hl-out',span(p,.7,.88).toFixed(4));
+  const c=span(p,.64,.9);
+  st.setProperty('--copy',c.toFixed(4));
+  copy.classList.toggle('on',c>.6);
+  renderRestaurants();
+  /* closing scene: golden hour to bright day */
+  csticky.style.setProperty('--c',ease(clamp((sy-ctop+innerHeight*.35)/(crun+innerHeight*.35))).toFixed(4));
+}
+/* Scene 2: q (0 to 1) is how far through the concourse we are; each panel owns an equal slice of it.
+   A panel is fully visible in the middle of its slice, slides in from the right and out to the left. */
+function renderRestaurants(){
+  if(reduce)return;
+  const n=panels.length,q=clamp((sy-rtop)/rrun);
+  rsticky.style.setProperty('--q',q.toFixed(4));
+  let now=clamp(Math.floor(q*n),0,n-1);
+  panels.forEach((el,i)=>{
+    const x=q*n-(i+.5);
+    el.style.setProperty('--o',clamp((.5-Math.abs(x))/.12).toFixed(3));
+    el.style.setProperty('--x',(-x*70).toFixed(1)+'px');
   });
- });
+  if(now!==active){
+    active=now;rnow.textContent='0'+(now+1);
+    dots.forEach((d,i)=>{d.classList.toggle('on',i===now);d.setAttribute('aria-current',i===now?'true':'false')});
+  }
 }
-flip();const flipTimer=setInterval(flip,15000);
-const bag=(b,i,d)=>`<article class="bag${d?' dup':''}" style="--t:${[-2,1.5,-1,2,-1.5][i%5]}deg"${d?' aria-hidden="true"':''}><div class="lg"><img src="../assets/img/${esc(b.img)}" alt="${d?'':esc(b.name)+' logo'}"></div><h3>${esc(b.name)}</h3><p>${esc(b.desc)}</p><div class="tags">${b.gates.map(g=>`<span class="tag${g.length<5?' r':''}">${esc(g.length<5?'GATE '+g:g.toUpperCase())}</span>`).join('')}</div></article>`;
-document.getElementById('track').innerHTML=brands.map((b,i)=>bag(b,i,false)).join('')+brands.map((b,i)=>bag(b,i,true)).join('');
-document.getElementById('passes').innerHTML=jobs.map((j,i)=>`<div class="pass"><div class="m"><small>NOW BOARDING · SEAT ${String.fromCharCode(65+i)}${12+i*3}</small><h3>${esc(j[0])}</h3><p>${esc(j[1])}</p></div><div class="stub"><div class="bars" aria-hidden="true">${'<i></i>'.repeat(14)}</div><a class="btn red" href="${APPLY}">Apply</a></div></div>`).join('');
-const clock=document.getElementById('clock');
-const tick=()=>{clock.textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:TZ})};
-tick();const clockTimer=setInterval(tick,30000);
-document.getElementById('yr').textContent=new Date().getFullYear();
-if(!reduce&&'IntersectionObserver' in window){
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,to=+el.dataset.n,suf=el.dataset.s||'',from=to>1000?1900:0,t0=performance.now();
-  const step=now=>{const p=Math.min(1,(now-t0)/1200),v=Math.round(from+(to-from)*(1-(1-p)**3));el.textContent=v+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
- document.querySelectorAll('[data-n]').forEach(el=>io.observe(el));
+dots.forEach((d,i)=>d.addEventListener('click',()=>{
+  scrollTo({top:rtop+((i+.5)/panels.length)*rrun,behavior:reduce?'auto':'smooth'});
+}));
+function queue(){if(!queued){queued=true;requestAnimationFrame(render)}}
+
+if(!reduce){
+  addEventListener('scroll',queue,{passive:true});
+  addEventListener('resize',()=>{measure();queue()});
+  addEventListener('load',()=>{measure();queue()});
 }
+/* fade and slide text in once as it scrolls into view */
+const rv=[...document.querySelectorAll('.rv')];
+if(reduce||!('IntersectionObserver' in window)){rv.forEach(e=>e.classList.add('seen'))}
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});rv.forEach(e=>io.observe(e))}
+measure();render(0);
 }

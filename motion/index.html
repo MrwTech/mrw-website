@@ -7,106 +7,156 @@
   <meta name="description" content="M.R. Whitsett Inc. runs Port of Subs, Popeyes, Great American Bagel, TCBY and Mrs. Fields inside Harry Reid International Airport in Las Vegas.">
   <link rel="icon" href="../assets/img/mrw-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css?v=20261228">
 </head>
 <body>
 <header class="nav">
   <div class="in">
     <a class="logo" href="#top" aria-label="M.R. Whitsett Inc. home"><img class="i" src="../assets/img/mrw-icon.png" alt=""><img class="w" src="../assets/img/mrw-wordmark.png" alt="M.R. Whitsett Inc."></a>
-    <nav class="links" aria-label="Main"><a href="#about">About</a><a href="#brands">Our brands</a><a href="#careers">Careers</a><a href="#contact">Contact</a></nav>
-    <a class="btn red shine" href="#careers">Now hiring</a>
+    <nav class="links" aria-label="Main"><a href="#restaurants">Restaurants</a><a href="#careers">Careers</a><a href="#contact">Contact</a></nav>
+    <a class="btn red" href="https://form.jotform.com/220324901155142">Now hiring</a>
   </div>
 </header>
 
 <main id="top">
-<section class="hero">
-  <div class="in">
-    <div>
-      <h1><span>Great food</span><span>at the gate</span><span>since 1993.</span></h1>
-      <p>M.R. Whitsett Inc. runs restaurants inside Harry Reid International Airport across the B, C and D concourses, open 4 a.m. to midnight.</p>
-      <div class="cta"><a class="btn white" href="#brands">See our restaurants</a><a class="btn ghost" href="#careers">Join our team</a></div>
-    </div>
-    <div class="scene" aria-hidden="true">
-      <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet">
-        <g opacity=".22" fill="#fff">
-          <g class="cloud" style="animation-duration:22s"><ellipse cx="420" cy="80" rx="60" ry="16"/><ellipse cx="450" cy="70" rx="34" ry="18"/></g>
-          <g class="cloud" style="animation-duration:30s;animation-delay:-12s"><ellipse cx="200" cy="150" rx="70" ry="18"/><ellipse cx="230" cy="138" rx="38" ry="20"/></g>
-          <g class="cloud" style="animation-duration:26s;animation-delay:-6s"><ellipse cx="500" cy="220" rx="50" ry="13"/></g>
-        </g>
-        <circle cx="300" cy="250" r="118" fill="#F0EAD6" opacity=".16"/>
-        <g class="orbit"><ellipse cx="300" cy="250" rx="190" ry="44" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 12" transform="rotate(-14 300 250)"/></g>
-        <image href="../assets/img/mrw-icon-white.png" x="200" y="180" width="200" height="130"/>
-        <rect x="-20" y="420" width="640" height="70" fill="#B80D14"/>
-        <line class="dash" x1="-20" y1="455" x2="640" y2="455" stroke="#fff" stroke-width="6"/>
-        <g class="plane">
-          <g transform="translate(300 380)">
-            <path d="M-70 0 C-60 -12 40 -14 70 -6 C80 -4 82 4 70 6 C40 12 -60 12 -70 0Z" fill="#fff"/>
-            <path d="M-6 -4 L-36 -46 L-22 -46 L18 -6Z" fill="#fff"/>
-            <path d="M-6 4 L-26 34 L-14 34 L16 6Z" fill="#F0EAD6"/>
-            <path d="M-64 -2 L-76 -30 L-66 -30 L-50 -4Z" fill="#141414"/>
-            <circle cx="52" cy="-2" r="3" fill="#141414"/><circle cx="40" cy="-2" r="3" fill="#141414"/><circle cx="28" cy="-2" r="3" fill="#141414"/><circle cx="16" cy="-2" r="3" fill="#141414"/>
-          </g>
-        </g>
-      </svg>
-    </div>
-  </div>
-</section>
+  <!-- Scene 1: a tall scroll runway with one sticky stage. Layers share the same frame so they stay aligned. -->
+  <section class="stage" id="stage" aria-label="Welcome">
+    <div class="sticky">
+      <div class="scene" id="scene">
+        <div class="layer sky"><img src="../assets/layers/strip/sky.jpg" alt="" decoding="async" fetchpriority="high"></div>
+        <div class="layer skydusk"><img src="../assets/layers/strip/sky_dusk.jpg" alt="" decoding="async"></div>
+        <div class="layer skynight"><img src="../assets/layers/strip/sky_night.jpg" alt="" decoding="async"></div>
 
-<div class="in boardwrap">
-  <div class="board" role="table" aria-label="Our restaurants at Harry Reid International Airport">
-    <div class="btop"><b>DEPARTURES · NOW SERVING</b><span class="clock" id="clock">--:--</span></div>
-    <div class="scroll">
-      <div class="frow h" role="row"><span class="col1" role="columnheader">Gate</span><span class="col2" role="columnheader">Restaurant</span><span class="col3" role="columnheader">Conc.</span><span class="col4" role="columnheader">Status</span></div>
-      <div id="flaps"></div>
-    </div>
-  </div>
-</div>
+        <!-- headline and logo sit between the sky and the land layers, so the land slides over them -->
+        <div class="headline" id="headline">
+          <div class="lockup" role="img" aria-label="M.R. Whitsett Inc."><img class="mk i" src="../assets/img/mrw-icon.png" alt=""><img class="mk w" src="../assets/img/mrw-wordmark.png" alt=""></div>
+          <h1><span>Great food</span><span>at the gate</span></h1>
+        </div>
 
-<section class="band sec about" id="about">
-  <div class="in">
-    <div class="grid">
-      <h2>A pioneer franchisee at Harry Reid International</h2>
-      <div>
-        <p>Founded in Nevada in October 1993, M.R. Whitsett Inc. was one of the first restaurant franchisees inside the airport. We are 100% minority-owned and operated.</p>
-        <p>Customer satisfaction is our first concern, and our brands are built on years of learning from our guests. Our goal is simple: impeccable service for every traveler, whether they have an hour to spare or ten minutes to boarding.</p>
+        <div class="layer mountains"><img src="../assets/layers/strip/mountains.webp" alt="" decoding="async"><img class="d" src="../assets/layers/strip/mountains_dusk.webp" alt="" decoding="async"><img class="n" src="../assets/layers/strip/mountains_night.webp" alt="" decoding="async"></div>
+        <div class="layer city"><img src="../assets/layers/strip/city.webp" alt="" decoding="async"><img class="d" src="../assets/layers/strip/city_dusk.webp" alt="" decoding="async"><img class="n" src="../assets/layers/strip/city_night.webp" alt="" decoding="async"></div>
+        <div class="layer airport"><img src="../assets/layers/strip/airport.webp" alt="" decoding="async"><img class="d" src="../assets/layers/strip/airport_dusk.webp" alt="" decoding="async"><img class="n" src="../assets/layers/strip/airport_night.webp" alt="" decoding="async"></div>
+
+        <div class="scrim" aria-hidden="true"></div>
+        <div class="copy" id="copy">
+          <p class="eyebrow">Harry Reid International Airport · Las Vegas</p>
+          <p class="lead">Since 1993, M.R. Whitsett Inc. has served travelers across the B, C and D concourses, from 4&nbsp;a.m. to midnight.</p>
+          <div class="cta"><a class="btn red" href="#restaurants">Find our restaurants</a><a class="btn ghost" href="#careers">Join our team</a></div>
+        </div>
+        <div class="cue" id="cue" aria-hidden="true"><span>Scroll</span><i></i></div>
       </div>
     </div>
-    <div class="stats">
-      <div class="stat"><b data-n="1993">1993</b><span>Founded in Nevada</span></div>
-      <div class="stat"><b data-n="5">5</b><span>Food and beverage locations</span></div>
-      <div class="stat"><b data-n="3">3</b><span>Concourses: B, C and D</span></div>
-      <div class="stat"><b data-n="100" data-s="%">100%</b><span>Minority-owned and operated</span></div>
+  </section>
+
+  <!-- Scene 2: walk down the concourse. One sticky stage; the layers dolly forward as you move from brand to brand. -->
+  <section class="rwrap" id="restaurants" aria-label="Our restaurants">
+    <div class="rsticky" id="rsticky">
+      <div class="rlayer r-out"><img src="../assets/layers/concourse/outside.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="rlayer r-struct"><img src="../assets/layers/concourse/structure.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="rshade" aria-hidden="true"></div>
+      <div class="rhead"><p class="eyebrow">Our restaurants</p><p class="count" aria-hidden="true"><b id="rnow">01</b> / 05</p></div>
+      <div class="panels" id="panels">
+        <article class="panel" style="--accent:#2E6BC6" aria-label="Port of Subs">
+          
+          <div class="plate"><img class="food" src="../assets/photos/portofsubs-food.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="info">
+            <p class="num" aria-hidden="true">01</p>
+            <div class="brand"><img class="logo" src="../assets/img/portofsubs.png" alt="Port of Subs logo" loading="lazy" decoding="async"></div>
+            <h2>Port of Subs</h2>
+            <p class="desc">Sliced-fresh subs, salads and breakfast sandwiches.</p>
+            <ul class="tags" aria-label="Where to find it"><li>Gate B25</li><li>Gate D4</li><li>Gate D50</li></ul>
+          </div>
+        </article>
+        <article class="panel" style="--accent:#F26B21" aria-label="Popeyes Louisiana Kitchen">
+          
+          <div class="plate"><img class="food" src="../assets/photos/popeyes-food.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="info">
+            <p class="num" aria-hidden="true">02</p>
+            <div class="brand"><img class="logo" src="../assets/img/popeyes.png" alt="Popeyes Louisiana Kitchen logo" loading="lazy" decoding="async"></div>
+            <h2>Popeyes Louisiana Kitchen</h2>
+            <p class="desc">Louisiana-style fried chicken and the famous sandwich.</p>
+            <ul class="tags" aria-label="Where to find it"><li>Gate C23</li></ul>
+          </div>
+        </article>
+        <article class="panel" style="--accent:#5B6F8C" aria-label="Great American Bagel">
+          
+          <div class="plate"><img class="food" src="../assets/photos/gab-food.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="info">
+            <p class="num" aria-hidden="true">03</p>
+            <div class="brand"><img class="logo" src="../assets/img/gab.png" alt="Great American Bagel logo" loading="lazy" decoding="async"></div>
+            <h2>Great American Bagel</h2>
+            <p class="desc">Fresh-baked bagels and coffee for early flights.</p>
+            <ul class="tags" aria-label="Where to find it"><li>D gates</li></ul>
+          </div>
+        </article>
+        <article class="panel" style="--accent:#EC008C" aria-label="TCBY">
+          
+          <div class="plate"><img class="food" src="../assets/photos/tcby-food.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="info">
+            <p class="num" aria-hidden="true">04</p>
+            <div class="brand"><img class="logo" src="../assets/img/tcby.png" alt="TCBY logo" loading="lazy" decoding="async"></div>
+            <h2>TCBY</h2>
+            <p class="desc">Frozen yogurt with toppings before takeoff.</p>
+            <ul class="tags" aria-label="Where to find it"><li>B gates</li><li>D gates</li></ul>
+          </div>
+        </article>
+        <article class="panel" style="--accent:#C1272D" aria-label="Mrs. Fields">
+          
+          <div class="plate"><img class="food" src="../assets/photos/mrsfields-food.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="info">
+            <p class="num" aria-hidden="true">05</p>
+            <div class="brand"><img class="logo" src="../assets/img/mrsfields.png" alt="Mrs. Fields logo" loading="lazy" decoding="async"></div>
+            <h2>Mrs. Fields</h2>
+            <p class="desc">Warm cookies and brownies to take on board.</p>
+            <ul class="tags" aria-label="Where to find it"><li>B gates</li><li>D gates</li></ul>
+          </div>
+        </article>
+      </div>
+      <div class="rlayer r-floor"><img src="../assets/layers/concourse/floor.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="dots" id="dots" role="group" aria-label="Choose a restaurant"><button type="button" class="dot" data-i="0" aria-label="Show Port of Subs"></button><button type="button" class="dot" data-i="1" aria-label="Show Popeyes Louisiana Kitchen"></button><button type="button" class="dot" data-i="2" aria-label="Show Great American Bagel"></button><button type="button" class="dot" data-i="3" aria-label="Show TCBY"></button><button type="button" class="dot" data-i="4" aria-label="Show Mrs. Fields"></button></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="band sec" id="brands" style="padding-top:0">
-  <div class="in">
-    <h2>Our brands, coming around</h2>
-    <p class="lede">National favorites, run by a local Las Vegas team. Hover the belt to stop it.</p>
-  </div>
-  <div class="in"><div class="belt"><div class="track" id="track"></div></div></div>
-</section>
-
-<section class="band careers sec" id="careers" style="background:var(--soft)">
-  <div class="in grid">
-    <div>
-      <h2>Your boarding pass to a new job</h2>
-      <p class="lede">We value a people-focused culture and a supportive place to grow. Full-time team members get real benefits.</p>
-      <div class="perks"><div class="perk"><i></i>Retirement plan</div><div class="perk"><i style="animation-delay:.3s"></i>Paid vacation</div><div class="perk"><i style="animation-delay:.6s"></i>Health insurance</div><div class="perk"><i style="animation-delay:.9s"></i>Dental insurance</div></div>
+  <!-- Scene 3a: careers -->
+  <section class="careers" id="careers" aria-labelledby="car-h">
+    <div class="in">
+      <p class="eyebrow-d rv">Careers</p>
+      <h2 id="car-h" class="big rv">Start your day<br>at the gate</h2>
+      <p class="sub rv">We hire across the B, C and D concourses, from 4 a.m. to midnight. Pick a role and apply in a few minutes.</p>
+      <ul class="jobs" aria-label="Open roles">
+          <li class="job rv" style="--d:0ms"><a href="https://form.jotform.com/220324901155142"><span class="jn" aria-hidden="true">01</span><h3>Fast Food Worker</h3><span class="go">Apply <i aria-hidden="true">&rarr;</i></span></a></li>
+          <li class="job rv" style="--d:70ms"><a href="https://form.jotform.com/220324901155142"><span class="jn" aria-hidden="true">02</span><h3>Porter</h3><span class="go">Apply <i aria-hidden="true">&rarr;</i></span></a></li>
+          <li class="job rv" style="--d:140ms"><a href="https://form.jotform.com/220324901155142"><span class="jn" aria-hidden="true">03</span><h3>Fast Food Lead / Supervisor</h3><span class="go">Apply <i aria-hidden="true">&rarr;</i></span></a></li>
+          <li class="job rv" style="--d:210ms"><a href="https://form.jotform.com/220324901155142"><span class="jn" aria-hidden="true">04</span><h3>Fast Food Manager</h3><span class="go">Apply <i aria-hidden="true">&rarr;</i></span></a></li>
+          <li class="job rv" style="--d:280ms"><a href="https://form.jotform.com/220324901155142"><span class="jn" aria-hidden="true">05</span><h3>Office Administrator</h3><span class="go">Apply <i aria-hidden="true">&rarr;</i></span></a></li>
+      </ul>
+      <h3 class="bh rv">What you get</h3>
+      <ul class="bens">
+          <li class="ben rv" style="--d:0ms"><b aria-hidden="true"></b><h3>Retirement plan</h3><p>Plan for the long run with a company retirement plan.</p></li>
+          <li class="ben rv" style="--d:90ms"><b aria-hidden="true"></b><h3>Paid vacation</h3><p>Time off that is paid, so you can really take it.</p></li>
+          <li class="ben rv" style="--d:180ms"><b aria-hidden="true"></b><h3>Health and dental insurance</h3><p>Coverage for you, through the company.</p></li>
+      </ul>
     </div>
-    <div class="passes" id="passes"></div>
-  </div>
-</section>
+  </section>
 
-<section class="band close" id="contact">
-  <svg class="trail" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path class="dash" d="M-20 260 C 300 260, 600 80, 1220 40" fill="none" stroke="#fff" stroke-width="4"/></svg>
-  <div class="in">
-    <div><h2>Join our success</h2><p>Apply for a position or send us a message through our online form. We read every one.</p></div>
-    <a class="btn white shine" href="https://form.jotform.com/220324901155142">Apply or contact us</a>
-  </div>
-</section>
+  <!-- Scene 3b: Join our success. Golden hour turns to a bright new day as you scroll. -->
+  <section class="cwrap" id="contact" aria-label="Join our success">
+    <div class="csticky" id="csticky">
+      <div class="clayer c-sky"><img src="../assets/layers/strip/sky_dusk.jpg" alt="" loading="lazy" decoding="async"><img class="top" src="../assets/layers/strip/sky.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="cmsg" id="cmsg">
+        <p class="eyebrow-l">M.R. Whitsett Inc. &middot; Since 1993</p>
+        <h2>Join our success</h2>
+      </div>
+      <div class="clayer c-mountains"><img src="../assets/layers/strip/mountains_dusk.webp" alt="" loading="lazy" decoding="async"><img class="top" src="../assets/layers/strip/mountains.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="clayer c-city"><img src="../assets/layers/strip/city_dusk.webp" alt="" loading="lazy" decoding="async"><img class="top" src="../assets/layers/strip/city.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="clayer c-airport"><img src="../assets/layers/strip/airport_dusk.webp" alt="" loading="lazy" decoding="async"><img class="top" src="../assets/layers/strip/airport.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="cbot" id="cbot">
+        <p class="cl">Great food, steady work and a team that has been growing at the airport for over thirty years.</p>
+        <a class="btn red big-btn" href="https://form.jotform.com/220324901155142">Apply now</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
