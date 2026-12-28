@@ -129,3 +129,9 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
 footer img{height:22px;width:auto}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.track{flex-wrap:wrap;width:auto;justify-content:center}.track .dup{display:none}}
 img{max-width:100%}
+
+/* mission statement from the employee handbook */
+.mission{margin:0 0 clamp(40px,6vw,72px);padding:0 0 clamp(28px,4vw,44px);border-bottom:2px solid var(--line);text-align:center}
+.mission figcaption{font:600 13px/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 16px}
+.mission blockquote{margin:0 auto;max-width:22ch;font:600 clamp(30px,4vw,52px)/1.08 Oswald,'Arial Narrow',sans-serif;color:var(--red);letter-spacing:-.005em}
+.foot-mission{font-style:italic;color:#d8d2c0;flex-basis:100%;order:3;padding-top:14px;border-top:1px solid #2a2a2a}
