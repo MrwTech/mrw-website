@@ -2,14 +2,24 @@
 
 Two animated website concepts for mrwhitsettinc.com. Each one is plain HTML, CSS and JavaScript, with no build step and nothing to install.
 
+## Live preview links (GitHub Pages)
+
+- Start page: https://mrwtech.github.io/mrw-website/
+- Orbit: https://mrwtech.github.io/mrw-website/orbit/
+- Motion: https://mrwtech.github.io/mrw-website/motion/
+
+Every push to `main` updates these within a minute or two. The real site at mrwhitsettinc.com is separate and unchanged.
+
 ## Folder layout
 
 ```
 mrw-website/
   index.html          Picker page linking to both concepts
-  assets/img/         Logos shared by both concepts, plus the Takeoff night hero photo
-  motion/             Motion: layered parallax scroll site (from the mrw_website_v2 repo)
-  orbit/              Orbit: night photo hero with brands orbiting the W, flipping board
+  assets/img/         Logos, the Orbit night hero photo and the cleaned terminal map (las-terminal-map.png)
+  assets/layers/      Motion scenery layers: the Strip (day, dusk, night) and the concourse
+  assets/photos/      Food photos for each brand (used by Motion's concourse and Orbit's baggage belt)
+  motion/             Motion: layered scroll (Strip day to night, mission and story, concourse of brands, Find us map, careers)
+  orbit/              Orbit: night photo hero with brands orbiting the W, departures board, mission, baggage belt with food
   old-orbit/          Old orbit concept with the terminal map (not linked from the start page)
   tools/              generate-image.mjs, a one-off image helper (see below)
   .env.example        Template for the image helper's settings
@@ -18,7 +28,7 @@ mrw-website/
     js/main.js        Store, brand and job lists plus the animations
 ```
 
-A third concept, a layered parallax scroll, now lives in its own repository, `mrw_website_v2`.
+The Motion folder started from the `mrw_website_v2` repository. Changes are now made here; `mrw_website_v2` is an older copy.
 
 ## Open it in VS Code
 
@@ -35,6 +45,16 @@ You can also double-click any `index.html` to open it in a browser. Fonts load f
 - **Apply / contact link:** search for `form.jotform.com` in `main.js` and `index.html`.
 - **Logos:** replace files in `assets/img/` and keep the same file names.
 - **Takeoff hero background:** the night photo is `assets/img/hero-night.jpg`, set in the `.hero` rule in `orbit/css/styles.css`. `hero-source.jpg` is the original daytime photo it was made from.
+
+## What is on each site
+
+- **Both:** the handbook mission statement as a large quote ("Consistently providing the traveling customer with impeccable service."), story and stats, jobs that link to the JotForm.
+- **Motion:** scenery is painted on canvases by `motion/js/main.js` (one per scene) instead of stacked image layers, so layers never pop while scrolling. Planes cross the hero sky and take off in the closing scene. Find us shows the terminal map with gate pins and a live "Open now" badge (4 a.m. to midnight, Las Vegas time).
+- **Orbit:** the red W circle sits in front of logos passing behind it. Each baggage-belt card shows the brand's food.
+
+## Browser caching
+
+GitHub Pages lets browsers keep files for about 10 minutes. Each concept's `index.html` loads its CSS and JS with a version tag (for example `styles.css?v=orbit-1228d`). When you change a concept's CSS or JS, change its tag too, in that `index.html` and in the start page link. Otherwise people may see old styles mixed with new markup. Press Ctrl+Shift+R to force a fresh copy.
 
 ## Publishing
 
