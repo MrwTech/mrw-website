@@ -10,7 +10,7 @@ const brands=[
  {img:'gab.png',name:'Great American Bagel',desc:'Fresh-baked bagels and coffee for early flights.',gates:['D gates']},
  {img:'tcby.png',name:'TCBY',desc:'Frozen yogurt with toppings before takeoff.',gates:['B gates','D gates']},
  {img:'mrsfields.png',name:'Mrs. Fields',desc:'Warm cookies and brownies to take on board.',gates:['B gates','D gates']}];
-const jobs=[['Fast Food Worker','Take orders, prepare food and keep the line moving.'],['Porter','Keep dining areas and kitchens clean and stocked.'],['Fast Food Lead / Supervisor','Run shifts, coach the crew and handle guest issues.'],['Fast Food Manager','Lead a location: staffing, inventory and food safety.'],['Office Administrator','Support payroll, scheduling and office operations.']];
+const jobs=[['Fast Food Worker','Take orders, prepare food and keep the line moving.'],['Porter','Keep dining areas and kitchens clean and stocked.'],['Fast Food Manager','Lead a location: staffing, inventory and food safety.'],['Office Administrator','Support payroll, scheduling and office operations.']];
 const hour=()=>+new Intl.DateTimeFormat('en-US',{hour:'numeric',hourCycle:'h23',timeZone:TZ}).format(new Date());
 const status=()=>hour()>=4?'OPEN':'4AM';
 const pad=(s,n)=>(s+' '.repeat(n)).slice(0,n);

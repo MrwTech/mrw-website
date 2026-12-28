@@ -139,7 +139,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .sub{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:52ch;margin:20px 0 clamp(32px,5vw,56px)}
 .jobs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
 .job:nth-child(n+4){grid-column:span 1}
-@media(min-width:1000px){.jobs{grid-template-columns:repeat(6,1fr)}.job{grid-column:span 2}.job:nth-child(n+4){grid-column:span 3}}
+@media(min-width:1000px){.jobs{grid-template-columns:repeat(2,1fr)}.job,.job:nth-child(n+4){grid-column:span 1}}
 .job a{display:flex;flex-direction:column;justify-content:space-between;gap:34px;min-height:200px;height:100%;padding:22px;border-radius:18px;background:#fff;border:1px solid var(--line);text-decoration:none;
   transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,background .3s,color .3s,border-color .3s}
 .job .jn{font:600 14px/1 Oswald,sans-serif;letter-spacing:.2em;color:var(--red)}
