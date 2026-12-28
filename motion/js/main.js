@@ -210,3 +210,14 @@ else{
  if(mapbox)io.observe(mapbox);counters.forEach(el=>io.observe(el));
 }
 }
+
+/* ---------- mission quote word reveal ---------- */
+{
+const q=document.querySelector('.mband .mission blockquote'),fig=q&&q.closest('.mission');
+if(q){
+  const text=q.textContent;q.setAttribute('aria-label',text);
+  q.innerHTML=text.split(/(\s+)/).map((t,i)=>/\s/.test(t)?t:`<span class="w" aria-hidden="true" style="--k:${i/2|0}">${t}</span>`).join('');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)fig.classList.add('seen');
+  else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fig.classList.add('seen');io.disconnect()}}),{threshold:.5});io.observe(fig)}
+}
+}
